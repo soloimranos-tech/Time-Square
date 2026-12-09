@@ -1,0 +1,24 @@
+{# Layout for all admin pages: title plus a segmented control to switch sections. #}
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4 pt-6 md:pt-10">
+    <div>
+      <p class="eyebrow">Beheer</p>
+      <h1 class="mt-1.5 text-3xl font-semibold tracking-tight text-white">{% block admin_title %}{% endblock %}</h1>
+    </div>
+    {% block admin_actions %}{% endblock %}
+  </div>
+
+  <nav class="no-scrollbar mt-5 inline-flex max-w-full overflow-x-auto rounded-full bg-ink-850 p-1 ring-1 ring-inset ring-white/5" aria-label="Beheer">
+    {# (endpoint, label, prefix that marks the tab active: list, detail and form pages) #}
+    {% for endpoint, label, prefix in [('admin.tickets', 'Service', 'admin.ticket'), ('admin.contacts', 'Contact', 'admin.contact'), ('admin.orders', 'Bestellingen', 'admin.order'), ('admin.products', 'Producten', 'admin.product'), ('admin.demo_qr', 'Demo-QR', 'admin.demo_qr')] %}
+      {% set active = request.endpoint.startswith(prefix) %}
+      <a href="{{ url_for(endpoint) }}"
+         class="shrink-0 rounded-full px-4 py-2 text-sm font-medium transition {{ 'bg-gold-500 text-ink-950' if active else 'text-zinc-400 hover:text-white' }}"
+         {% if active %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="mt-6">{% block admin_content %}{% endblock %}</div>
+{% endblock %}
