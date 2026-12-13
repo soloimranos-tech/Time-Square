@@ -2,7 +2,7 @@
 
 ## 1. Domeinmodel
 
-Het domeinmodel toont de kernbegrippen van WearCare en hun relaties. Klant-, order- en reparatiegegevens zijn *bron-van-waarheid* in CRM/ERP; de app houdt een gesynchroniseerde kopie.
+Het domeinmodel toont de kernbegrippen van Times Square en hun relaties. Klant-, order- en reparatiegegevens zijn *bron-van-waarheid* in CRM/ERP; de app houdt een gesynchroniseerde kopie.
 
 ```mermaid
 classDiagram
@@ -18,7 +18,31 @@ classDiagram
     class Organisatie {
         +id
         +naam
-        +contractnummer
+    }
+    class Contract {
+        +nummer
+        +looptijd
+        +aantalLicenties
+    }
+    class Abonnement {
+        +naam
+        +type : Premium | Digitale dienst
+        +start
+        +einde
+        +status
+    }
+    class Medewerker {
+        +id
+        +naam
+        +rol : Service | Reparatie | Content | Marketing | Analist | Beheer
+    }
+    class Aanbieding {
+        +titel
+        +korting
+        +regio
+        +geldigVanaf
+        +geldigTot
+        +vroegeToegang
     }
     class Apparaat {
         +id
@@ -39,6 +63,7 @@ classDiagram
     class Accessoire {
         +id
         +naam
+        +categorie : Accessoire | Onderdeel | Wearable
         +prijs
         +voorraad
     }
@@ -166,6 +191,14 @@ classDiagram
     Gebruiker "*" --> "*" Uitdaging : neemt deel aan
     Gebruiker "1" --> "0..*" CommunityBericht : plaatst
     Gebruiker "*" --> "*" Evenement : meldt zich aan
+    Gebruiker "1" --> "0..*" Abonnement : heeft
+    Organisatie "1" --> "0..*" Contract : sluit
+    Contract "1" --> "0..*" Apparaat : dekt
+    Contract "1" --> "0..*" Abonnement : bevat licenties voor
+    Medewerker "0..1" --> "0..*" Supportverzoek : behandelt
+    Medewerker "1" --> "0..*" Aanbieding : maakt
+    Medewerker "1" --> "0..*" Content : beheert
+    Aanbieding "*" --> "*" Accessoire : betreft
 ```
 
 **Toelichting bij de kernrelaties**
@@ -173,6 +206,7 @@ classDiagram
 - Een **Supportverzoek** hoort bij precies één apparaat en gebruiker en doorloopt meerdere **Statusupdates** (elke update leidt tot een **Notificatie**).
 - De **Device Health Score** (unieke functie) is een historie per apparaat, waaruit voorspellingen en een **Inruilaanbod** volgen.
 - **Toestemming** bepaalt of data voor personalisatie, BI of community gebruikt mag worden.
+- Zakelijke klanten werken met een **Contract** (licenties en leveringen) dat apparaten en abonnementen dekt. Een **Medewerker** met een rol (service, reparatie, content, marketing, analist, beheer) behandelt tickets, beheert content en maakt aanbiedingen.
 
 ---
 
@@ -230,6 +264,26 @@ flowchart TD
     Meer --> M6[Zakelijk: apparatenpark beheren]
 ```
 
+### Sitemap beheeromgeving (medewerkers)
+
+Medewerkers werken in een aparte, beveiligde beheeromgeving. Wat zij doen, zie je terug in de app van de klant.
+
+```mermaid
+flowchart TD
+    Login2[Inloggen medewerker + 2FA] --> Dash[Beheerdashboard]
+    Dash --> S1[Service: tickets, live chat, terugbelverzoeken]
+    S1 --> S1a[Ticket met apparaat-, garantie- en klantcontext]
+    Dash --> R1[Reparatie: werkvoorraad en status bijwerken]
+    Dash --> CT[Content: handleidingen, video's, FAQ's, community]
+    CT --> CT1[Publiceren per model en taal]
+    CT --> CT2[Moderatie van gemelde berichten]
+    Dash --> MK[Marketing: aanbiedingen en campagnes]
+    MK --> MK1[Doelgroep, regio, vroege toegang, resultaten]
+    Dash --> AN[Analist: BI-inzichten]
+    Dash --> BH[Beheer: gebruikers, rollen, monitoring koppelingen, auditlog]
+    Dash --> PR[Privacy: inzage-, export- en verwijderverzoeken]
+```
+
 ---
 
 ## 3. Wireframes
@@ -240,13 +294,13 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 
 ```text
 ┌─────────────────────────────────────┐
-│ ☰  WearCare                  🔔(2)  │
+│ ☰  Times Square              🔔(2)  │
 ├─────────────────────────────────────┤
 │ Hallo Sanne 👋                      │
 │                                     │
 │ Mijn apparaten                      │
 │ ┌─────────────────────────────────┐ │
-│ │ [img]  W&W Pulse 5              │ │
+│ │ [img]  Times Square Pulse 5     │ │
 │ │        Health Score: 86/100  ●  │ │
 │ │        🔋 78%   Garantie t/m    │ │
 │ │        12-2027  Software v3.2   │ │
@@ -254,7 +308,7 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 │ │                        [Details]│ │
 │ └─────────────────────────────────┘ │
 │ ┌─────────────────────────────────┐ │
-│ │ [img]  W&W Fit Band 2           │ │
+│ │ [img]  Times Square Fit Band 2  │ │
 │ │        Health Score: 64/100  ▲  │ │
 │ │        🔋 91%  ⚠ Batterij over  │ │
 │ │        ca. 4 mnd vervangen      │ │
@@ -293,10 +347,12 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
           ▼
 ┌─────────────────────────────────────┐
 │ ✔ Apparaat gevonden                 │
-│ W&W Pulse 5 · SN: PX5-0042-8831     │
+│ Times Square Pulse 5                │
+│ SN: TS-PULSE5-0042                  │
 │ Aankoop: 14-12-2025                 │
 │ Garantie t/m: 14-12-2027            │
-│ [ Bevestigen ]    [ Niet mijn apparaat ]│
+│ [ Bevestigen ]                      │
+│ [ Niet mijn apparaat ]              │
 └─────────────────────────────────────┘
 ```
 
@@ -306,7 +362,8 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 ┌─────────────────────────────────────┐
 │ ←  Probleem melden                  │
 ├─────────────────────────────────────┤
-│ Apparaat: [ W&W Pulse 5      ▼ ]    │
+│ Apparaat:                           │
+│ [ Times Square Pulse 5        ▼ ]   │
 │ Garantie: ✔ geldig t/m 14-12-2027   │
 │                                     │
 │ Wat is het probleem?                │
@@ -336,7 +393,8 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 ┌─────────────────────────────────────┐
 │ ←  Reparatie #RP-20417              │
 ├─────────────────────────────────────┤
-│ W&W Pulse 5 – batterijprobleem      │
+│ Times Square Pulse 5                │
+│ Probleem: batterij                  │
 │ Verwachte afronding: 28 nov 2026    │
 │                                     │
 │  ●━━ Ontvangen         12 nov       │
@@ -368,7 +426,7 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 │    batterijgezondheid zit. Dat      │
 │    verklaart het. Wil je tips of    │
 │    een vervangingsafspraak?         │
-│    [Tips]  [Afspraak]  [Mens spreken]│
+│   [Tips] [Afspraak] [Medewerker]    │
 │                                     │
 │ Was dit nuttig?  👍  👎             │
 ├─────────────────────────────────────┤
@@ -387,7 +445,7 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 │            └───────┘                │
 │ 🔋 Batterij      78%   ▓▓▓▓▓▓▓░░    │
 │ 📡 Sensoren      OK    ▓▓▓▓▓▓▓▓▓    │
-│ ⬆ Software      v3.2  ▓▓▓▓▓▓░░░    │
+│ ⬆ Software      v3.2  ▓▓▓▓▓▓░░░     │
 │                                     │
 │ Voorspelling                        │
 │ Batterij is naar verwachting over   │
@@ -400,9 +458,10 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 │ [ Alle tips ]                       │
 │                                     │
 │ 🌱 Jouw impact: 1,2 kg CO₂ bespaard │
-│ Badge: Duurzame Wearable Expert (1/3)│
+│ Badge Duurzame Wearable Expert: 1/3 │
 │                                     │
-│ [ Repareren ]  [ Inruilen / refurbish ]│
+│ [ Repareren ]                       │
+│ [ Inruilen / refurbish ]            │
 └─────────────────────────────────────┘
 ```
 
@@ -454,6 +513,119 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 └─────────────────────────────────────┘
 ```
 
+### WF-9: Inloggen met tweefactorauthenticatie (US-23)
+
+```text
+┌─────────────────────────────────────┐
+│            Times Square             │
+├─────────────────────────────────────┤
+│ Welkom terug                        │
+│                                     │
+│ E-mailadres                         │
+│ [ sanne@example.com              ]  │
+│ Wachtwoord                          │
+│ [ ********                  [o]  ]  │
+│                                     │
+│ [ Inloggen ]                        │
+│ [ Inloggen met Face ID ]            │
+│ Wachtwoord vergeten?                │
+│ Nog geen account? [ Registreren ]   │
+└─────────────────────────────────────┘
+          │ (na inloggen)
+          ▼
+┌─────────────────────────────────────┐
+│ ←  Verificatie                      │
+├─────────────────────────────────────┤
+│ Voer de 6-cijferige code in van je  │
+│ authenticator-app.                  │
+│                                     │
+│   [4] [8] [1] [ ] [ ] [ ]           │
+│                                     │
+│ Code niet ontvangen? [ Opnieuw ]    │
+│ Na 5 foute pogingen wordt je        │
+│ account tijdelijk geblokkeerd.      │
+│                                     │
+│ [ Bevestigen ]                      │
+└─────────────────────────────────────┘
+```
+
+### WF-10: Meldingen (US-06, US-07, US-36)
+
+```text
+┌─────────────────────────────────────┐
+│ ←  Meldingen            [Voorkeuren]│
+├─────────────────────────────────────┤
+│ Vandaag                             │
+│ ┌─────────────────────────────────┐ │
+│ │ ! Belangrijke beveiligingsupdate│ │
+│ │   Pulse 5: versie 3.3 beschik-  │ │
+│ │   baar.            [ Uitleg ▸ ] │ │
+│ └─────────────────────────────────┘ │
+│ ┌─────────────────────────────────┐ │
+│ │ Batterij Fit Band 2 op 71%      │ │
+│ │ Tijd voor vervanging.           │ │
+│ │ [ Reparatie plannen ] [ Bestel ]│ │
+│ └─────────────────────────────────┘ │
+│ Eerder                              │
+│ ┌─────────────────────────────────┐ │
+│ │ Nieuw: Sport Pro 2 binnenkort   │ │
+│ │ [ Vroege toegang aanvragen ]    │ │
+│ └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+```
+
+### WF-11: Handleidingen en zoeken (US-08, US-09, US-35)
+
+```text
+┌─────────────────────────────────────┐
+│ ←  Handleidingen                    │
+├─────────────────────────────────────┤
+│ Apparaat: [ Times Square Pulse 5 v ]│
+│ [ batterij laadt niet        Zoek ] │
+│                                     │
+│ Resultaten (3)                      │
+│ ┌─────────────────────────────────┐ │
+│ │ > Video: Batterij optimaal laden│ │
+│ │   2:40 - ondertiteling NL       │ │
+│ ├─────────────────────────────────┤ │
+│ │ # Handleiding: Batterijbeheer   │ │
+│ ├─────────────────────────────────┤ │
+│ │ # Tutorial: Opnieuw koppelen    │ │
+│ └─────────────────────────────────┘ │
+│                                     │
+│ Niet gevonden?                      │
+│ [ Vraag de assistent ]              │
+│ [ Veelgestelde vragen ]             │
+│ Offline beschikbaar: 2 handleidingen│
+└─────────────────────────────────────┘
+```
+
+### WF-12: Instellingen, taal en toegankelijkheid (US-27, US-28, US-39)
+
+```text
+┌─────────────────────────────────────┐
+│ ←  Instellingen                     │
+├─────────────────────────────────────┤
+│ Taal            [ Nederlands     v ]│
+│ Regio           [ Nederland      v ]│
+│ Thema   (•) Systeem ( ) Licht       │
+│         ( ) Donker                  │
+│                                     │
+│ Toegankelijkheid                    │
+│ Lettergrootte   [ A- --o------ A+ ] │
+│ Hoog contrast   [ o---- ]           │
+│ Ondertiteling   [ ----o ] altijd aan│
+│                                     │
+│ Notificaties                        │
+│ Software-updates         [ ----o ]  │
+│ Batterijstatus           [ ----o ]  │
+│ Promoties                [ o---- ]  │
+│ Niet storen    [ 22:00 - 07:00 ]    │
+│                                     │
+│ Account en privacy               >  │
+└─────────────────────────────────────┘
+```
+
 ### Koppeling wireframes en user stories
 
 | Wireframe | User stories |
@@ -466,5 +638,12 @@ Low-fidelity wireframes van de belangrijkste user stories. Voor de definitieve v
 | WF-6 Health Score / Lifecycle Coach | US-29, US-30, US-31 |
 | WF-7 Winkel en afrekenen | US-10, US-17 |
 | WF-8 Privacy | US-24 |
+| WF-9 Inloggen en 2FA | US-23 |
+| WF-10 Meldingen | US-06, US-07, US-36 |
+| WF-11 Handleidingen en zoeken | US-08, US-09, US-35 |
+| WF-12 Instellingen, taal, toegankelijkheid | US-27, US-28, US-39 |
 
-Terug naar [README](README.md)
+
+---
+
+← [Definition of Ready en Definition of Done](08-definition-of-ready-done.md) · [Overzicht](../README.md)
