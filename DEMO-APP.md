@@ -1,6 +1,6 @@
-# Demo-app WearCare (vibe-coding) – map `demo-app/`
+# Demo-app Time Square (vibe-coding) – map `demo-app/`
 
-In de map [`demo-app/`](demo-app/) staat een werkend prototype van WearCare, gebouwd met vibe-coding
+In de map [`demo-app/`](demo-app/) staat een werkend prototype van de Time Square-app, gebouwd met vibe-coding
 op basis van deze requirementsspecificatie, vooral de [user stories](06-user-stories.md) en het
 [ontwerp](09-ontwerp.md) (domeinmodel, sitemap en wireframes). Installeren, testaccounts en een
 demoscenario voor de video staan in [`demo-app/README.md`](demo-app/README.md).
@@ -54,7 +54,7 @@ Nummers en titels volgen [`06-user-stories.md`](06-user-stories.md); wireframes 
 | US-31 Inruil, refurbish en impact | WF-6 | ✔ | Indicatieve inruilwaarde, aanvraag volgen als ticket, CO₂- en e-waste-besparing | `test_trade_in_creates_ticket_and_releases_device_when_done` |
 | US-33 Servicemedewerker werkt tickets bij | – | ✔ | Beheer > Service: apparaat, garantie, diagnose, bijlagen en historie; status en toelichting bijwerken; de klant krijgt direct een melding | `test_status_change_notifies_customer_and_repair_restores_battery`, `test_customer_cannot_see_other_tickets_or_service_desk` |
 | US-35 Helpsectie met FAQ en contact | WF-11 | ◐ | Hulp met FAQ en alle contactopties (chatbot, live chat, terugbellen, probleem melden); geen beoordeling per artikel | – |
-| Beveiliging (NFE / DoD) | – | ✔ | Inloggen verplicht, klanten zien alleen eigen apparaten en tickets, servicebalie alleen voor beheerders, CSRF-bescherming, gehashte wachtwoorden | `test_wearcare_pages_require_login`, `test_other_customers_device_is_not_visible` |
+| Beveiliging (NFE / DoD) | – | ✔ | Inloggen verplicht, klanten zien alleen eigen apparaten en tickets, servicebalie alleen voor beheerders, CSRF-bescherming, gehashte wachtwoorden | `test_app_pages_require_login`, `test_other_customers_device_is_not_visible` |
 
 ## Wat (nog) niet in deze demo zit
 
@@ -70,4 +70,4 @@ instellingen (US-39) en systeembeheer (US-40).
 - De chatbot is regelgebaseerd; in productie wordt dit een AI-model met dezelfde knoppen en
   doorverbinding naar een medewerker.
 - Getallen in de Health Score, voorspelling, inruilwaarde en CO₂-besparing zijn indicatieve
-  demoregels (zie `demo-app/app/wearcare.py`).
+  demoregels (zie `demo-app/app/aftersales.py`).
