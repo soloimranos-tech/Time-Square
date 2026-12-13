@@ -1,0 +1,9 @@
+# Eén-klik deploy op Render.com (gratis plan): zie app/README.md, onderdeel "Optie C: online zetten"
+services:
+  - type: web
+    name: times-square
+    runtime: node
+    plan: free
+    rootDir: app
+    buildCommand: npm install
+    startCommand: npm start

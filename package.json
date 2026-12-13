@@ -1,0 +1,13 @@
+{
+  "name": "times-square",
+  "version": "0.1.0",
+  "description": "Times Square: demo van de mobiele app voor de Watches & Wearables Company",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4"
+  }
+}
