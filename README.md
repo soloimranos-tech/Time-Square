@@ -71,7 +71,7 @@ Zet vooraf de demo terug via **Meer → Demo resetten**.
 | 1 | Open de app: dashboard van Sanne | Overzicht met Health Score, batterij, software, garantie en waarschuwing | US-04, US-05 |
 | 2 | **Apparaat toevoegen → QR-code** → kies *Fit Band 2* | Registratie via ERP-data; direct een melding dat de batterij aan vervanging toe is | US-01, US-07 |
 | 3 | Probeer ook de knop *ongeldige code scannen* | Duidelijke foutmelding | US-01 |
-| 4 | Open **Fit Band 2** | Health Score, onderdelen van de score,, tips en duurzame impact | US-29, US-30 |
+| 4 | Open **Fit Band 2** | Health Score, onderdelen van de score, voorspelling, tips en duurzame impact | US-29, US-30 |
 | 5 | **Probleem melden** → kies *Batterij* | Automatische diagnose met oplossingsstappen en garantiestatus | US-12, US-13 |
 | 6 | Vul een omschrijving in, voeg een bestand toe en verstuur | Ticketnummer, automatisch gekoppeld aan het apparaat | US-12 |
 | 7 | Tik op **Servicemedewerker: volgende stap** vier keer | Timeline loopt door alle statussen; bij elke stap een melding | US-14, US-33 |
