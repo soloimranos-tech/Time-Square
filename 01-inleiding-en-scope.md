@@ -1,7 +1,7 @@
 # Inleiding en scope
 
 ## Doel van dit document
-Deze requirementsspecificatie beschrijft het **wat, hoe en waarom** van de mobiele applicatie **Times Square** (werktitel). Het beschrijft de context, de actoren, het proces dat de app ondersteunt en de knelpunten daarin. Daaruit volgt een productvisie, die is uitgewerkt in user stories voor het ontwikkelteam, een domeinmodel, een sitemap en wireframes.
+Deze requirementsspecificatie beschrijft het **wat, hoe en waarom** van de mobiele applicatie **Times Square**. Het beschrijft de context, de actoren, het proces dat de app ondersteunt en de knelpunten daarin. Daaruit volgt een productvisie, die is uitgewerkt in user stories voor het ontwikkelteam, een domeinmodel, een sitemap en wireframes.
 
 ## Aanleiding
 De raad van commissarissen heeft besloten dat alle bedrijven binnen de organisatie een mobiele app ontwikkelen die de klantervaring verbetert en de klantloyaliteit versterkt. De app is het centrale platform voor alles rondom aangeschafte smartwatches, sporthorloges, activity trackers, wearables, accessoires, abonnementen en digitale diensten.
