@@ -45,8 +45,8 @@ flowchart TD
 | Stakeholder | Belang in het project | Invloed | Belang | Strategie |
 |---|---|---|---|---|
 | Raad van Commissarissen | Opdrachtgever, strategische sturing | Hoog | Hoog | **Nauw betrekken** |
-| Directie W&W | Budget, businesscase | Hoog | Hoog | **Nauw betrekken** |
-| Product Owner (W&W) | Prioritering backlog | Hoog | Hoog | **Nauw betrekken** |
+| Directie Times Square | Budget, businesscase | Hoog | Hoog | **Nauw betrekken** |
+| Product Owner | Prioritering backlog | Hoog | Hoog | **Nauw betrekken** |
 | Klanten (consumenten) | Eindgebruikers | Middel | Hoog | **Informeren en betrekken (testen, feedback)** |
 | Zakelijke klanten | Apparaat- en contractbeheer | Middel | Hoog | **Informeren en betrekken** |
 | Klantenservice | Minder tickets, beter gevulde tickets | Middel | Hoog | **Betrekken** |
